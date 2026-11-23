@@ -29,7 +29,7 @@ const StudioAppContent: React.FC = () => {
       <Navbar onBookCallClick={() => setIsBookCallOpen(true)} />
 
       {/* Main Content Area */}
-      <main className="w-full pt-20 bg-black flex-grow">
+      <main className="w-full bg-black flex-grow">
         <div className="flex flex-col w-full bg-black text-on-surface">
           {/* 1. Hero Section */}
           <HeroSection onBookCallClick={() => setIsBookCallOpen(true)} />

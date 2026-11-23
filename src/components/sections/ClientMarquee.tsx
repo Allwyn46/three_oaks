@@ -3,7 +3,7 @@ import { PARTNERS_LIST, PARTNERS_LABEL } from '../../data/partners';
 
 export const ClientMarquee: React.FC = () => {
   return (
-    <section className="w-full border-y border-border-subtle/70 bg-surface-card/40 py-8 relative overflow-hidden backdrop-blur-sm">
+    <section className="w-full bg-black py-8 relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin mb-6 text-center">
         <span className="font-label-sm text-label-sm uppercase tracking-widest text-text-muted/80 font-semibold">
           {PARTNERS_LABEL}

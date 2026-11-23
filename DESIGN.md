@@ -60,72 +60,72 @@ colors:
   accent-glow-cyan: rgba(0, 240, 255, 0.4)
 typography:
   display-hero:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 64px
     fontWeight: '800'
     lineHeight: 72px
     letterSpacing: -0.03em
   display-hero-mobile:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 40px
     fontWeight: '800'
     lineHeight: 48px
     letterSpacing: -0.025em
   headline-lg:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 44px
     fontWeight: '700'
     lineHeight: 52px
     letterSpacing: -0.025em
   headline-lg-mobile:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 32px
     fontWeight: '700'
     lineHeight: 40px
     letterSpacing: -0.02em
   headline-md:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 28px
     fontWeight: '600'
     lineHeight: 36px
     letterSpacing: -0.02em
   headline-sm:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 20px
     fontWeight: '600'
     lineHeight: 28px
     letterSpacing: -0.015em
   title-pricing:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 48px
     fontWeight: '800'
     lineHeight: 52px
     letterSpacing: -0.03em
   body-lg:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 18px
     fontWeight: '400'
     lineHeight: 28px
     letterSpacing: -0.01em
   body-md:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 15px
     fontWeight: '400'
     lineHeight: 24px
     letterSpacing: -0.005em
   body-sm:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 13px
     fontWeight: '400'
     lineHeight: 20px
   label-md:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 14px
     fontWeight: '600'
     lineHeight: 18px
     letterSpacing: 0.01em
   label-sm:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Geist
     fontSize: 12px
     fontWeight: '700'
     lineHeight: 16px
@@ -170,7 +170,7 @@ The color system enforces a zero-tolerance policy toward low-contrast muddiness 
 
 ## Typography
 
-The type stack is driven exclusively by Plus Jakarta Sans to deliver geometric authority, clear vertical cadence, and razor-sharp digital readability against true black backdrops.
+The type stack is driven exclusively by Geist to deliver geometric authority, clear vertical cadence, and razor-sharp digital readability against true black backdrops.
 
 - **Weight Discipline**: Ultra-heavy weights (700–800) are reserved for numeric values, pricing tags, and high-impact headers to establish immediate dominance. Body narrative stays at weight 400 to let dense technical information breathe.
 - **Letter Spacing**: Tight, negative letter tracking (`-0.03em` to `-0.015em`) is applied to headers and big figures to prevent the geometric letterforms from feeling disjointed across massive screens. Badges and micro labels adopt deliberate positive tracking (`+0.04em`) with uppercase transformation for instantaneous identification.

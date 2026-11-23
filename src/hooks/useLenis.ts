@@ -63,11 +63,15 @@ export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
       lenisRef.current.scrollTo(target, {
         offset: options?.offset ?? -80,
         duration: options?.duration ?? 1.2,
+        onComplete: () => {
+          ScrollTrigger.refresh();
+        },
       });
     } else if (typeof target === 'string') {
       const el = document.querySelector(target);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => ScrollTrigger.refresh(), 300);
       }
     }
   };

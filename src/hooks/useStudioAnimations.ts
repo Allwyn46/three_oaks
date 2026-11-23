@@ -20,214 +20,265 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
         // 1. Hero Entrance Timeline
         const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        const heroBadge = document.querySelector('[data-animate="hero-badge"]');
-        const heroTitle = document.querySelector('[data-animate="hero-title"]');
-        const heroSubtext = document.querySelector('[data-animate="hero-subtext"]');
-        const heroButtons = document.querySelector('[data-animate="hero-buttons"]');
-        const heroUrgency = document.querySelector('[data-animate="hero-urgency"]');
+        const heroBadge = document.querySelector<HTMLElement>('[data-animate="hero-badge"]');
+        const heroTitle = document.querySelector<HTMLElement>('[data-animate="hero-title"]');
+        const heroSubtext = document.querySelector<HTMLElement>('[data-animate="hero-subtext"]');
+        const heroButtons = document.querySelector<HTMLElement>('[data-animate="hero-buttons"]');
+        const heroUrgency = document.querySelector<HTMLElement>('[data-animate="hero-urgency"]');
 
         if (heroBadge) {
-          heroTl.from(heroBadge, {
-            opacity: 0,
-            y: 20,
-            duration: 0.6,
-          });
+          heroTl.fromTo(
+            heroBadge,
+            { opacity: 0, y: 15 },
+            { opacity: 1, y: 0, duration: 0.4, clearProps: 'opacity,transform' }
+          );
         }
 
         if (heroTitle) {
-          heroTl.from(
+          heroTl.fromTo(
             heroTitle,
-            {
-              opacity: 0,
-              y: 35,
-              duration: 0.8,
-            },
-            '-=0.3'
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.5, clearProps: 'opacity,transform' },
+            '-=0.2'
           );
         }
 
         if (heroSubtext) {
-          heroTl.from(
+          heroTl.fromTo(
             heroSubtext,
-            {
-              opacity: 0,
-              y: 25,
-              duration: 0.7,
-            },
-            '-=0.5'
-          );
-        }
-
-        if (heroButtons) {
-          heroTl.from(
-            heroButtons,
-            {
-              opacity: 0,
-              y: 20,
-              duration: 0.6,
-            },
-            '-=0.4'
-          );
-        }
-
-        if (heroUrgency) {
-          heroTl.from(
-            heroUrgency,
-            {
-              opacity: 0,
-              y: 15,
-              duration: 0.5,
-            },
+            { opacity: 0, y: 15 },
+            { opacity: 1, y: 0, duration: 0.45, clearProps: 'opacity,transform' },
             '-=0.3'
           );
         }
 
+        if (heroButtons) {
+          heroTl.fromTo(
+            heroButtons,
+            { opacity: 0, y: 15 },
+            { opacity: 1, y: 0, duration: 0.4, clearProps: 'opacity,transform' },
+            '-=0.25'
+          );
+        }
+
+        if (heroUrgency) {
+          heroTl.fromTo(
+            heroUrgency,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.35, clearProps: 'opacity,transform' },
+            '-=0.2'
+          );
+        }
+
         // 2. Section Headers Reveal
-        const sectionHeaders = document.querySelectorAll('[data-animate="section-header"]');
+        const sectionHeaders = document.querySelectorAll<HTMLElement>('[data-animate="section-header"]');
         sectionHeaders.forEach((header) => {
-          gsap.from(header, {
-            scrollTrigger: {
-              trigger: header,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 30,
-            duration: 0.8,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            header,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: header,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         });
 
         // 3. Work Section Cards Reveal
-        const workCards = document.querySelectorAll('[data-animate="work-card"]');
-        if (workCards.length > 0) {
-          gsap.from(workCards, {
-            scrollTrigger: {
-              trigger: workCards[0],
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 40,
-            stagger: 0.15,
-            duration: 0.8,
-            ease: 'power3.out',
-          });
-        }
+        const workCards = document.querySelectorAll<HTMLElement>('[data-animate="work-card"]');
+        workCards.forEach((card, i) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 32 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              delay: (i % 2) * 0.1,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
+        });
 
         // 4. Services Section Rows Reveal
-        const serviceRows = document.querySelectorAll('[data-animate="service-row"]');
-        if (serviceRows.length > 0) {
-          gsap.from(serviceRows, {
-            scrollTrigger: {
-              trigger: serviceRows[0],
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 30,
-            stagger: 0.12,
-            duration: 0.7,
-            ease: 'power3.out',
-          });
-        }
+        const serviceRows = document.querySelectorAll<HTMLElement>('[data-animate="service-row"]');
+        serviceRows.forEach((row, i) => {
+          gsap.fromTo(
+            row,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              delay: i * 0.08,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
+        });
 
         // 5. Plans Section Cards Reveal
-        const planCards = document.querySelectorAll('[data-animate="plan-card"]');
-        if (planCards.length > 0) {
-          gsap.from(planCards, {
-            scrollTrigger: {
-              trigger: planCards[0],
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 40,
-            stagger: 0.15,
-            duration: 0.8,
-            ease: 'power3.out',
-          });
-        }
+        const planCards = document.querySelectorAll<HTMLElement>('[data-animate="plan-card"]');
+        planCards.forEach((card, i) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 32 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              delay: i * 0.1,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
+        });
 
         // 6. Testimonials Section Reveal
-        const testimonialFeatured = document.querySelector('[data-animate="testimonial-featured"]');
+        const testimonialFeatured = document.querySelector<HTMLElement>('[data-animate="testimonial-featured"]');
         if (testimonialFeatured) {
-          gsap.from(testimonialFeatured, {
-            scrollTrigger: {
-              trigger: testimonialFeatured,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            testimonialFeatured,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: testimonialFeatured,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         }
 
-        const testimonialCards = document.querySelectorAll('[data-animate="testimonial-card"]');
-        if (testimonialCards.length > 0) {
-          gsap.from(testimonialCards, {
-            scrollTrigger: {
-              trigger: testimonialCards[0],
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 35,
-            stagger: 0.12,
-            duration: 0.7,
-            ease: 'power3.out',
-          });
-        }
+        const testimonialCards = document.querySelectorAll<HTMLElement>('[data-animate="testimonial-card"]');
+        testimonialCards.forEach((card, i) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 25 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              delay: (i % 3) * 0.08,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
+        });
 
-        const testimonialFooter = document.querySelector('[data-animate="testimonial-footer"]');
+        const testimonialFooter = document.querySelector<HTMLElement>('[data-animate="testimonial-footer"]');
         if (testimonialFooter) {
-          gsap.from(testimonialFooter, {
-            scrollTrigger: {
-              trigger: testimonialFooter,
-              start: 'top 90%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 20,
-            duration: 0.7,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            testimonialFooter,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: testimonialFooter,
+                start: 'top 95%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         }
 
         // 7. FAQ Accordion Reveal
-        const faqContainer = document.querySelector('[data-animate="faq-accordion"]');
+        const faqContainer = document.querySelector<HTMLElement>('[data-animate="faq-accordion"]');
         if (faqContainer) {
-          gsap.from(faqContainer, {
-            scrollTrigger: {
-              trigger: faqContainer,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 30,
-            duration: 0.7,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            faqContainer,
+            { opacity: 0, y: 25 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: faqContainer,
+                start: 'top 92%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         }
 
         // 8. Final CTA Box and Ambient Glow Movement
-        const ctaBox = document.querySelector('[data-animate="cta-box"]');
-        const ctaGlow = document.querySelector('[data-animate="cta-glow"]');
+        const ctaBox = document.querySelector<HTMLElement>('[data-animate="cta-box"]');
+        const ctaGlow = document.querySelector<HTMLElement>('[data-animate="cta-glow"]');
 
         if (ctaBox) {
-          gsap.from(ctaBox, {
-            scrollTrigger: {
-              trigger: ctaBox,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            ctaBox,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: ctaBox,
+                start: 'top 90%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         }
 
         if (ctaGlow) {
@@ -242,41 +293,90 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
           });
         }
 
-        ScrollTrigger.refresh();
+        // Layout settlement refreshes
+        const refreshTriggers = () => {
+          ScrollTrigger.refresh();
+        };
+
+        window.addEventListener('load', refreshTriggers);
+        window.addEventListener('resize', refreshTriggers);
+
+        const imgElements = document.querySelectorAll('img');
+        imgElements.forEach((img) => {
+          if (!img.complete) {
+            img.addEventListener('load', refreshTriggers, { once: true });
+            img.addEventListener('error', refreshTriggers, { once: true });
+          }
+        });
+
+        const t1 = setTimeout(refreshTriggers, 150);
+        const t2 = setTimeout(refreshTriggers, 500);
+        const t3 = setTimeout(refreshTriggers, 1200);
+
+        return () => {
+          window.removeEventListener('load', refreshTriggers);
+          window.removeEventListener('resize', refreshTriggers);
+          clearTimeout(t1);
+          clearTimeout(t2);
+          clearTimeout(t3);
+        };
       });
 
       // ==========================================
       // MOBILE SUBTLE ANIMATIONS (< 768px)
       // ==========================================
       mm.add('(max-width: 767px)', () => {
-        const heroElements = document.querySelectorAll(
+        const heroElements = document.querySelectorAll<HTMLElement>(
           '[data-animate="hero-badge"], [data-animate="hero-title"], [data-animate="hero-subtext"], [data-animate="hero-buttons"]'
         );
 
-        gsap.from(heroElements, {
-          opacity: 0,
-          y: 20,
-          stagger: 0.1,
-          duration: 0.6,
-          ease: 'power3.out',
+        heroElements.forEach((el, i) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 15 },
+            {
+              opacity: 1,
+              y: 0,
+              delay: i * 0.08,
+              duration: 0.6,
+              ease: 'power3.out',
+              clearProps: 'opacity,transform',
+            }
+          );
         });
 
-        const mobileHeaders = document.querySelectorAll('[data-animate="section-header"]');
+        const mobileHeaders = document.querySelectorAll<HTMLElement>('[data-animate="section-header"]');
         mobileHeaders.forEach((header) => {
-          gsap.from(header, {
-            scrollTrigger: {
-              trigger: header,
-              start: 'top 90%',
-              toggleActions: 'play none none none',
-            },
-            opacity: 0,
-            y: 20,
-            duration: 0.6,
-            ease: 'power3.out',
-          });
+          gsap.fromTo(
+            header,
+            { opacity: 0, y: 18 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: header,
+                start: 'top 94%',
+                toggleActions: 'play none none none',
+                once: true,
+              },
+              clearProps: 'opacity,transform',
+            }
+          );
         });
 
-        ScrollTrigger.refresh();
+        const refreshTriggersMobile = () => {
+          ScrollTrigger.refresh();
+        };
+        window.addEventListener('load', refreshTriggersMobile, { once: true });
+        const tm = setTimeout(refreshTriggersMobile, 300);
+
+        return () => {
+          window.removeEventListener('load', refreshTriggersMobile);
+          clearTimeout(tm);
+        };
       });
 
       ScrollTrigger.refresh();
