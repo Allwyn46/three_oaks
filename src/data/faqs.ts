@@ -16,7 +16,7 @@ export const FAQS_DATA: FaqSectionData = {
   overline: 'Questions',
   title: 'FAQs',
   subtitle:
-    'Everything you need to know about partnering with Three Oaks on design, engineering, and retainer execution.',
+    'Everything you need to know about partnering with Synaapse on design, engineering, and retainer execution.',
   customQuestionText: 'Have a custom question?',
   faqs: [
     {
@@ -24,7 +24,7 @@ export const FAQS_DATA: FaqSectionData = {
       question:
         'Do you handle everything from branding to website and e-commerce development?',
       answer:
-        'Yes, Three Oaks is a full-spectrum digital studio. We manage brand identity creation, UX architecture, UI design, front-end development, CMS integration, and scalable full-stack e-commerce deployment.',
+        'Yes, Synaapse is a full-spectrum digital studio. We manage brand identity creation, UX architecture, UI design, front-end development, CMS integration, and scalable full-stack e-commerce deployment.',
     },
     {
       id: 'delivery-process',

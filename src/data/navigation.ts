@@ -10,7 +10,6 @@ export interface SocialLink {
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { label: 'Work', href: '#works' },
   { label: 'Services', href: '#services' },
   { label: 'Plans', href: '#plans' },
   { label: 'FAQs', href: '#faqs' },

@@ -5,7 +5,6 @@ import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
 import { ClientMarquee } from './components/sections/ClientMarquee';
-import { WorkSection } from './components/sections/WorkSection';
 import { ServicesSection } from './components/sections/ServicesSection';
 import { PlansSection } from './components/sections/PlansSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
@@ -37,10 +36,7 @@ const StudioAppContent: React.FC = () => {
           {/* 2. Logo Strip / Brands Marquee */}
           <ClientMarquee />
 
-          {/* 3. Works Section */}
-          <WorkSection onProjectClick={() => setIsBookCallOpen(true)} />
-
-          {/* 4. Services Section */}
+          {/* 3. Services Section */}
           <ServicesSection />
 
           {/* 5. Plans Section */}

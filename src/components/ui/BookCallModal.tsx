@@ -112,7 +112,7 @@ export const BookCallModal: React.FC<BookCallModalProps> = ({ isOpen, onClose })
               Call Request Confirmed
             </h3>
             <p className="font-body-md text-body-md text-text-muted max-w-sm mb-space-lg leading-relaxed">
-              Thank you, <span className="font-semibold text-text-primary">{formData.name}</span>! Three Oaks partners will email you at <span className="font-semibold text-text-primary">{formData.email}</span> within 24 hours with scheduled timeslots for your exploratory call.
+              Thank you, <span className="font-semibold text-text-primary">{formData.name}</span>! Synaapse partners will email you at <span className="font-semibold text-text-primary">{formData.email}</span> within 24 hours with scheduled timeslots for your exploratory call.
             </p>
             <div className="w-full p-space-md rounded-lg bg-surface-card-elevated border border-border-subtle mb-space-lg text-left text-body-sm text-text-muted flex items-start gap-space-sm">
               <Sparkles className="w-5 h-5 text-secondary-container shrink-0 mt-0.5" />
@@ -138,7 +138,7 @@ export const BookCallModal: React.FC<BookCallModalProps> = ({ isOpen, onClose })
               Book A Call
             </h2>
             <p className="font-body-sm text-body-sm text-text-muted mb-space-lg">
-              Partner directly with Three Oaks engineers and designers. Plain English, transparent pricing, and zero sales pressure.
+              Partner directly with Synaapse engineers and designers. Plain English, transparent pricing, and zero sales pressure.
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-space-md" noValidate>

@@ -23,16 +23,16 @@ export const Footer: React.FC = () => {
       {/* Giant Edge-to-Edge Wordmark Section */}
       <div className="w-full overflow-hidden select-none pointer-events-none pt-12 pb-4 text-center">
         <span className="text-white font-extrabold text-[15vw] leading-[0.82] tracking-tighter lowercase inline-block whitespace-nowrap opacity-95">
-          three oaks
+          synaapse
         </span>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-12">
+      <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pb-10 border-b border-white/10">
           <div className="space-y-space-xs">
             <div className="flex items-center gap-space-xs">
               <span className="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight lowercase">
-                three oaks
+                synaapse
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_rgba(0,238,252,0.8)]" />
             </div>
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-space-md">
           <div className="flex flex-wrap items-center gap-space-md text-text-muted font-body-sm text-body-sm">
-            <span>© 2025 Three Oaks. All rights reserved.</span>
+            <span>© 2025 Synaapse. All rights reserved.</span>
             <span>•</span>
             <a href="#privacy" className="hover:text-text-primary transition-colors">
               Privacy Policy
@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
           </div>
           <div className="font-body-sm text-body-sm text-text-muted">
             <span>Engineered by </span>
-            <span className="text-white font-medium">Three Oaks Digital</span>
+            <span className="text-white font-medium">Synaapse Digital</span>
           </div>
         </div>
       </div>

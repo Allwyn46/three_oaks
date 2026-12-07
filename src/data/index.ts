@@ -1,7 +1,6 @@
 export * from './navigation';
 export * from './hero';
 export * from './partners';
-export * from './work';
 export * from './services';
 export * from './plans';
 export * from './testimonials';

@@ -10,7 +10,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
   return (
     <section className="w-full bg-black py-28 relative overflow-hidden" id="plans">
       {/* Massive Headline */}
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin mb-16">
+      <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin mb-16">
         <h2
           data-animate="section-header"
           className="text-[76px] sm:text-[100px] md:text-[130px] lg:text-[150px] font-extrabold text-white leading-[0.9] tracking-tight select-none"
@@ -19,7 +19,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
         </h2>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
+      <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
         {/* 3 Solid Bordered Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {PLANS_DATA.plans.map((plan) => (

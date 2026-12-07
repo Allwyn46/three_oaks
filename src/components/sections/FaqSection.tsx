@@ -10,7 +10,7 @@ export interface FaqSectionProps {
 export const FaqSection: React.FC<FaqSectionProps> = ({ onBookCallClick }) => {
   return (
     <section
-      className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-28 border-t border-border-subtle"
+      className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-28 border-t border-border-subtle"
       id="faqs"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

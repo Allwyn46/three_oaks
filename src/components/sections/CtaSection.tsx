@@ -9,7 +9,7 @@ export interface CtaSectionProps {
 export const CtaSection: React.FC<CtaSectionProps> = ({ onBookCallClick }) => {
   return (
     <section
-      className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-32 border-t border-border-subtle relative overflow-hidden"
+      className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-32 border-t border-border-subtle relative overflow-hidden"
       id="book-call"
     >
       {/* Focal Glowing Auras */}

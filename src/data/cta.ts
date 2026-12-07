@@ -16,7 +16,7 @@ export const CTA_DATA: CtaSectionData = {
   urgencyBanner: 'Be quick! The spots are almost gone',
   headline: 'Let’s Meet!',
   subtext:
-    'Ready to build an unfair visual and technical advantage? Book an exploratory 30-minute discovery call directly with Three Oaks partners.',
+    'Ready to build an unfair visual and technical advantage? Book an exploratory 30-minute discovery call directly with Synaapse partners.',
   primaryCta: 'Book A Call',
   metrics: [
     { value: '48h', label: 'Turnaround Comms' },

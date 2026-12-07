@@ -93,31 +93,7 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
           );
         });
 
-        // 3. Work Section Cards Reveal
-        const workCards = document.querySelectorAll<HTMLElement>('[data-animate="work-card"]');
-        workCards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { opacity: 0, y: 32 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.75,
-              delay: (i % 2) * 0.1,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
-
-        // 4. Services Section Rows Reveal
+        // 3. Services Section Rows Reveal
         const serviceRows = document.querySelectorAll<HTMLElement>('[data-animate="service-row"]');
         serviceRows.forEach((row, i) => {
           gsap.fromTo(

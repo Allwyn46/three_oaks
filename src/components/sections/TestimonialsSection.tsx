@@ -4,7 +4,7 @@ import { TESTIMONIALS_DATA } from '../../data/testimonials';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-28 border-t border-border-subtle">
+    <section className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-28 border-t border-border-subtle">
       {/* Header */}
       <div data-animate="section-header" className="max-w-2xl mb-16">
         <div className="inline-flex items-center gap-2 mb-3">

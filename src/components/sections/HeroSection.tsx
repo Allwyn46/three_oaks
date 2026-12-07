@@ -1,7 +1,6 @@
 import React from "react";
-import { ArrowRight, ArrowDownRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HERO_DATA } from "../../data/hero";
-import { useLenis } from "../../hooks/useLenis";
 import { LiquidGradientBackground } from "../ui/LiquidGradientBackground";
 
 export interface HeroSectionProps {
@@ -11,8 +10,6 @@ export interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onBookCallClick,
 }) => {
-  const { scrollTo } = useLenis();
-
   return (
     <section
       id="top"
@@ -21,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Animated Liquid Gradient Background (Purple Accent) */}
       <LiquidGradientBackground
         color1="#000000"
-        color2="#7c3aed" // Three Oaks studio accent purple
+        color2="#7c3aed" // Synaapse studio accent purple
         color3="#000000"
         speed={0.35}
         distortion={0.5}
@@ -32,7 +29,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       />
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin">
+      <div className="relative z-10 w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
         <div className="flex flex-col items-center text-center max-w-[940px] mx-auto space-y-space-lg">
           {/* Exclusively built pill badge */}
           <div
@@ -48,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Main Headline */}
           <h1
             data-animate="hero-title"
-            className="font-display-hero text-display-hero md:text-[68px] md:leading-[1.12] text-text-primary tracking-tight font-semibold max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
+            className="font-display-hero text-display-hero md:text-[68px] md:leading-[1.12] text-text-primary tracking-tight font-medium max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
           >
             {HERO_DATA.headline}
           </h1>
@@ -74,18 +71,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span>{HERO_DATA.primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-
-            <a
-              href="#works"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo("#works", { offset: -80 });
-              }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-surface-card/85 backdrop-blur-md hover:bg-surface-card-elevated text-text-primary border border-border-subtle hover:border-border-strong font-label-md text-label-md px-space-xl py-space-md rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span>{HERO_DATA.secondaryCta}</span>
-              <ArrowDownRight className="w-4 h-4 text-text-muted" />
-            </a>
           </div>
 
           {/* Urgency Micro Banner */}

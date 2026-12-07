@@ -146,9 +146,9 @@
   --spacing-space-xl: 2.5rem;
   --spacing-gutter: 1.5rem;
   --spacing-gutter-mobile: 1rem;
-  --spacing-margin: 3rem;
-  --spacing-margin-tablet: 2rem;
-  --spacing-margin-mobile: 1.25rem;
+  --spacing-margin: 25px;
+  --spacing-margin-tablet: 25px;
+  --spacing-margin-mobile: 25px;
 }
 
 @layer base {

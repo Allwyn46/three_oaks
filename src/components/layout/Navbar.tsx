@@ -21,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const activeSection = propActiveSection ?? currentSection;
 
   useEffect(() => {
-    const sectionIds = ['works', 'services', 'plans', 'faqs'];
+    const sectionIds = ['services', 'plans', 'faqs'];
 
     const checkScrollAndSection = () => {
       const scrollY = window.scrollY;
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'bg-transparent border-b border-transparent shadow-none'
       }`}
     >
-      <div className="h-20 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin flex items-center justify-between">
+      <div className="h-20 w-full px-margin-mobile md:px-margin-tablet lg:px-margin flex items-center justify-between">
         {/* Brand Logo */}
         <a
           href="#top"
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-space-xs group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1"
         >
           <span className="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight group-hover:text-primary transition-colors">
-            Three Oaks
+            Synaapse
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_rgba(0,238,252,0.8)]" />
         </a>
