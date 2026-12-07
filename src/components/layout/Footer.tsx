@@ -1,17 +1,17 @@
-import React from 'react';
-import { Camera, PlaySquare, Globe, Video } from 'lucide-react';
-import { SOCIAL_LINKS } from '../../data/navigation';
+import React from "react";
+import { Camera, PlaySquare, Globe, Video } from "lucide-react";
+import { SOCIAL_LINKS } from "../../data/navigation";
 
 export const Footer: React.FC = () => {
   const getSocialIcon = (iconName: string) => {
     switch (iconName) {
-      case 'instagram':
+      case "instagram":
         return <Camera className="w-4 h-4" />;
-      case 'youtube':
+      case "youtube":
         return <PlaySquare className="w-4 h-4" />;
-      case 'linkedin':
+      case "linkedin":
         return <Globe className="w-4 h-4" />;
-      case 'tiktok':
+      case "tiktok":
         return <Video className="w-4 h-4" />;
       default:
         return <Globe className="w-4 h-4" />;
@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
     <footer className="w-full bg-black border-t border-border-subtle/60 overflow-hidden relative">
       {/* Giant Edge-to-Edge Wordmark Section */}
       <div className="w-full overflow-hidden select-none pointer-events-none pt-12 pb-4 text-center">
-        <span className="text-white font-extrabold text-[15vw] leading-[0.82] tracking-tighter lowercase inline-block whitespace-nowrap opacity-95">
+        <span className="text-white font-extrabold text-[20vw] leading-[0.82] tracking-tighter lowercase inline-block whitespace-nowrap opacity-95">
           synaapse
         </span>
       </div>
@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               <span className="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight lowercase">
                 synaapse
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_rgba(0,238,252,0.8)]" />
+              {/* <span className="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_rgba(0,238,252,0.8)]" /> */}
             </div>
             <p className="font-body-sm text-body-sm text-text-muted">
               Engineering high-conviction digital products &amp; venture brands.
@@ -59,10 +59,16 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center gap-space-md text-text-muted font-body-sm text-body-sm">
             <span>© 2025 Synaapse. All rights reserved.</span>
             <span>•</span>
-            <a href="#privacy" className="hover:text-text-primary transition-colors">
+            <a
+              href="#privacy"
+              className="hover:text-text-primary transition-colors"
+            >
               Privacy Policy
             </a>
-            <a href="#terms" className="hover:text-text-primary transition-colors">
+            <a
+              href="#terms"
+              className="hover:text-text-primary transition-colors"
+            >
               Terms &amp; Conditions
             </a>
           </div>

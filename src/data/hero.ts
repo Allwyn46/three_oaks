@@ -7,10 +7,10 @@ export interface HeroData {
 }
 
 export const HERO_DATA: HeroData = {
-  badge: 'Exclusively built for Startups and Agencies',
-  headline: 'We use smart copy and expert design to help you grow your business faster.',
+  badge: "Exclusively built for Startups and Agencies",
+  headline: "We design digital experiences that help businesses grow.",
   subtext:
-    'High-conviction digital products, scalable web apps, and bespoke venture brands engineered by Synaapse to dominate your market.',
-  primaryCta: 'Book A Call',
-  urgencyBanner: 'Be quick! The spots are almost gone',
+    "Build high-performing websites and custom CRMs & ERPs that replace messy spreadsheets, streamline workflows, and grow your business.",
+  primaryCta: "Book A Call",
+  urgencyBanner: "Be quick! The spots are almost gone",
 } as const;

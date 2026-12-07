@@ -1,7 +1,7 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
 import { HERO_DATA } from "../../data/hero";
 import { LiquidGradientBackground } from "../ui/LiquidGradientBackground";
+import { BookCallButton } from "../ui/BookCallButton";
 
 export interface HeroSectionProps {
   readonly onBookCallClick: () => void;
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 w-full px-margin-mobile md:px-margin-tablet lg:px-margin">
         <div className="flex flex-col items-center text-center max-w-[940px] mx-auto space-y-space-lg">
           {/* Exclusively built pill badge */}
-          <div
+          {/* <div
             data-animate="hero-badge"
             className="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-card/90 backdrop-blur-md border border-primary/30 shadow-[0_0_20px_rgba(124,58,237,0.25)] animate-pulse"
           >
@@ -40,12 +40,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="text-on-surface-variant font-label-sm text-label-sm tracking-wide">
               {HERO_DATA.badge}
             </span>
-          </div>
+          </div> */}
 
           {/* Main Headline */}
           <h1
             data-animate="hero-title"
-            className="font-display-hero text-display-hero md:text-[68px] md:leading-[1.12] text-text-primary tracking-tight font-medium max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
+            className="font-display-hero text-display-hero md:text-[88px] md:leading-[1.12] text-text-primary tracking-tight font-medium max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
           >
             {HERO_DATA.headline}
           </h1>
@@ -63,18 +63,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             data-animate="hero-buttons"
             className="flex flex-col sm:flex-row items-center justify-center gap-space-md pt-space-sm w-full"
           >
-            <button
-              type="button"
+            <BookCallButton
               onClick={onBookCallClick}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-primary-container hover:bg-inverse-primary text-text-primary font-label-md text-label-md px-space-xl py-space-md rounded-lg shadow-[0_0_24px_rgba(124,58,237,0.45)] hover:shadow-[0_0_36px_rgba(124,58,237,0.7)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span>{HERO_DATA.primaryCta}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              label={HERO_DATA.primaryCta}
+            />
           </div>
 
           {/* Urgency Micro Banner */}
-          <div
+          {/* <div
             data-animate="hero-urgency"
             className="flex items-center gap-space-xs pt-space-xs"
           >
@@ -85,7 +81,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="text-text-muted font-body-sm text-body-sm font-medium">
               {HERO_DATA.urgencyBanner}
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

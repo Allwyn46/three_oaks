@@ -1,6 +1,6 @@
 import React from 'react';
-import { Calendar } from 'lucide-react';
 import { CTA_DATA } from '../../data/cta';
+import { BookCallButton } from '../ui/BookCallButton';
 
 export interface CtaSectionProps {
   readonly onBookCallClick: () => void;
@@ -45,14 +45,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({ onBookCallClick }) => {
         </p>
 
         {/* Massive Action CTA Button */}
-        <button
-          type="button"
-          onClick={onBookCallClick}
-          className="inline-flex items-center justify-center gap-3 bg-primary-container hover:bg-inverse-primary text-text-primary font-label-md text-label-md px-10 py-5 rounded-xl shadow-[0_0_32px_rgba(124,58,237,0.5)] hover:shadow-[0_0_48px_rgba(124,58,237,0.75)] transition-all transform hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <span className="text-base font-bold">{CTA_DATA.primaryCta}</span>
-          <Calendar className="w-5 h-5" />
-        </button>
+        <BookCallButton onClick={onBookCallClick} label={CTA_DATA.primaryCta} />
 
         {/* Bottom Trust Metrics */}
         <div className="mt-14 pt-8 border-t border-border-subtle/80 w-full grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
