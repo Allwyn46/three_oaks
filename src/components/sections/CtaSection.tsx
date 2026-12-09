@@ -36,11 +36,17 @@ export const CtaSection: React.FC<CtaSectionProps> = ({ onBookCallClick }) => {
         </div>
 
         {/* Let's Meet Headline */}
-        <h2 className="font-display-hero text-display-hero md:text-[72px] text-text-primary font-extrabold tracking-tight mb-6">
+        <h2
+          data-split="lines"
+          className="font-display-hero text-display-hero md:text-[72px] text-text-primary font-extrabold tracking-tight mb-6"
+        >
           {CTA_DATA.headline}
         </h2>
 
-        <p className="font-body-lg text-body-lg text-text-muted max-w-xl mb-10 leading-relaxed">
+        <p
+          data-split="lines"
+          className="font-body-lg text-body-lg text-text-muted max-w-xl mb-10 leading-relaxed"
+        >
           {CTA_DATA.subtext}
         </p>
 

@@ -13,7 +13,10 @@ export const TestimonialsSection: React.FC = () => {
             {TESTIMONIALS_DATA.overline}
           </span>
         </div>
-        <h2 className="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">
+        <h2
+          data-split="lines"
+          className="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight"
+        >
           {TESTIMONIALS_DATA.title}
         </h2>
       </div>
@@ -37,7 +40,10 @@ export const TestimonialsSection: React.FC = () => {
                 />
               ))}
             </div>
-            <p className="font-headline-md text-headline-md text-text-primary leading-snug font-medium italic">
+            <p
+              data-split="lines"
+              className="font-headline-md text-headline-md text-text-primary leading-snug font-medium italic"
+            >
               {TESTIMONIALS_DATA.featured.quote}
             </p>
             <div>

@@ -13,6 +13,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
       <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin mb-16">
         <h2
           data-animate="section-header"
+          data-split="chars"
           className="text-[76px] sm:text-[100px] md:text-[130px] lg:text-[150px] font-extrabold text-white leading-[0.9] tracking-tight select-none"
         >
           {PLANS_DATA.title}

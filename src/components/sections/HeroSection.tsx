@@ -16,17 +16,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className="relative w-full pt-28 md:pt-36 pb-28 md:pb-36 overflow-hidden"
     >
       {/* Animated Liquid Gradient Background (Purple Accent) */}
-      <LiquidGradientBackground
-        color1="#000000"
-        color2="#7c3aed" // Synaapse studio accent purple
-        color3="#000000"
-        speed={0.35}
-        distortion={0.5}
-        swirl={0.8}
-        softness={0.6}
-        proportion={0.6}
-        noiseOpacity={0.16}
-      />
+      <div
+        data-hero-scene
+        className="absolute inset-0 pointer-events-none overflow-hidden"
+      >
+        <LiquidGradientBackground
+          color1="#000000"
+          color2="#7c3aed" // Synaapse studio accent purple
+          color3="#000000"
+          speed={0.35}
+          distortion={0.5}
+          swirl={0.8}
+          softness={0.6}
+          proportion={0.6}
+          noiseOpacity={0.16}
+        />
+      </div>
 
       {/* Content Container */}
       <div className="relative z-10 w-full px-margin-mobile md:px-margin-tablet lg:px-margin">

@@ -22,10 +22,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onBookCallClick }) => {
               {FAQS_DATA.overline}
             </span>
           </div>
-          <h2 className="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">
+          <h2
+            data-split="lines"
+            className="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight"
+          >
             {FAQS_DATA.title}
           </h2>
-          <p className="font-body-md text-body-md text-text-muted leading-relaxed">
+          <p
+            data-split="lines"
+            className="font-body-md text-body-md text-text-muted leading-relaxed"
+          >
             {FAQS_DATA.subtitle}
           </p>
           <div className="pt-4">

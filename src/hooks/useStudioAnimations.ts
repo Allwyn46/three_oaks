@@ -1,262 +1,240 @@
 import { RefObject } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '../lib/gsap';
+import { gsap, ScrollTrigger, SplitText } from '../lib/gsap';
+
+function revealBlockOnScroll(
+  el: Element,
+  y: number,
+  duration: number,
+  delay = 0,
+  start = 'top 92%'
+) {
+  gsap.fromTo(
+    el,
+    { opacity: 0, y },
+    {
+      opacity: 1,
+      y: 0,
+      duration,
+      delay,
+      ease: 'power3.out',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: el,
+        start,
+        toggleActions: 'play none none none',
+        once: true,
+      },
+      clearProps: 'opacity,transform',
+    }
+  );
+}
 
 export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>) => {
   useGSAP(
-    () => {
-      // Respect user's motion preference
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) {
+    (_ctx, contextSafe) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
 
-      const mm = gsap.matchMedia();
+      let cancelled = false;
+      const splits: SplitText[] = [];
+      const isDesktop = window.innerWidth >= 768;
 
-      // ==========================================
-      // DESKTOP & TABLET ANIMATIONS (>= 768px)
-      // ==========================================
-      mm.add('(min-width: 768px)', () => {
-        // 1. Hero Entrance Timeline
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const heroScene = document.querySelector<HTMLElement>('[data-hero-scene]');
+      const heroTitle = document.querySelector<HTMLElement>('[data-animate="hero-title"]');
+      const heroSubtext = document.querySelector<HTMLElement>('[data-animate="hero-subtext"]');
+      const heroButtons = document.querySelector<HTMLElement>('[data-animate="hero-buttons"]');
+      const headerEl = document.querySelector<HTMLElement>('header');
 
-        const heroBadge = document.querySelector<HTMLElement>('[data-animate="hero-badge"]');
-        const heroTitle = document.querySelector<HTMLElement>('[data-animate="hero-title"]');
-        const heroSubtext = document.querySelector<HTMLElement>('[data-animate="hero-subtext"]');
-        const heroButtons = document.querySelector<HTMLElement>('[data-animate="hero-buttons"]');
-        const heroUrgency = document.querySelector<HTMLElement>('[data-animate="hero-urgency"]');
+      // 1. Opening animation (eladiodieste.com aperture slit -> full-bleed reveal)
+      const heroTl = gsap.timeline();
+      const staggerOutEls = [heroTitle, heroSubtext, heroButtons, headerEl].filter(Boolean);
+      if (staggerOutEls.length) {
+        heroTl.set(staggerOutEls, { autoAlpha: 0 }, 0);
+      }
 
-        if (heroBadge) {
-          heroTl.fromTo(
-            heroBadge,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.4, clearProps: 'opacity,transform' }
+      if (heroScene) {
+        heroTl
+          .fromTo(
+            heroScene,
+            { clipPath: 'inset(50% 50%)', scale: 1.35 },
+            {
+              clipPath: 'inset(46% 42%)',
+              scale: 1.18,
+              duration: 0.6,
+              ease: 'power4.out',
+            },
+            0
+          )
+          .fromTo(
+            heroScene,
+            { clipPath: 'inset(46% 42%)', scale: 1.18 },
+            {
+              clipPath: 'inset(0% 0%)',
+              scale: 1,
+              duration: 1.15,
+              ease: 'power4.inOut',
+              immediateRender: false,
+              clearProps: 'clipPath,transform',
+            },
+            0.6
           );
-        }
+      }
+
+      if (heroButtons) {
+        heroTl.fromTo(
+          heroButtons,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'opacity,visibility,transform',
+          },
+          1.15
+        );
+      }
+
+      if (headerEl) {
+        heroTl.fromTo(
+          headerEl,
+          { autoAlpha: 0, y: -12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'opacity,visibility,transform',
+          },
+          0.95
+        );
+      }
+
+      // SplitText reveals run once fonts settle (with fast cap so offline/slow fonts never stall hero)
+      const initTextReveals = contextSafe?.(() => {
+        if (cancelled) return;
 
         if (heroTitle) {
-          heroTl.fromTo(
-            heroTitle,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.5, clearProps: 'opacity,transform' },
-            '-=0.2'
+          const titleSplit = SplitText.create(heroTitle, {
+            type: isDesktop ? 'lines,chars' : 'lines',
+            mask: isDesktop ? 'chars' : 'lines',
+            tag: 'span',
+          });
+          splits.push(titleSplit);
+          gsap.set(heroTitle, { autoAlpha: 1 });
+          gsap.fromTo(
+            isDesktop ? titleSplit.chars : titleSplit.lines,
+            isDesktop ? { x: '0.8em', opacity: 0 } : { yPercent: 110, opacity: 0 },
+            {
+              x: 0,
+              yPercent: 0,
+              opacity: 1,
+              duration: 1.1,
+              ease: 'power4.inOut',
+              stagger: { each: isDesktop ? 0.012 : 0.08, from: 'start' },
+              delay: Math.max(0, 0.6 - heroTl.time()),
+              onComplete: () => titleSplit.revert(),
+            }
           );
         }
 
         if (heroSubtext) {
-          heroTl.fromTo(
-            heroSubtext,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.45, clearProps: 'opacity,transform' },
-            '-=0.3'
-          );
-        }
-
-        if (heroButtons) {
-          heroTl.fromTo(
-            heroButtons,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.4, clearProps: 'opacity,transform' },
-            '-=0.25'
-          );
-        }
-
-        if (heroUrgency) {
-          heroTl.fromTo(
-            heroUrgency,
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.35, clearProps: 'opacity,transform' },
-            '-=0.2'
-          );
-        }
-
-        // 2. Section Headers Reveal
-        const sectionHeaders = document.querySelectorAll<HTMLElement>('[data-animate="section-header"]');
-        sectionHeaders.forEach((header) => {
+          const subSplit = SplitText.create(heroSubtext, {
+            type: 'lines',
+            mask: 'lines',
+            tag: 'span',
+          });
+          splits.push(subSplit);
+          gsap.set(heroSubtext, { autoAlpha: 1 });
           gsap.fromTo(
-            header,
-            { opacity: 0, y: 28 },
+            subSplit.lines,
+            { yPercent: 110, opacity: 0 },
             {
+              yPercent: 0,
               opacity: 1,
-              y: 0,
-              duration: 0.7,
-              ease: 'power3.out',
+              duration: 0.9,
+              ease: 'power4.out',
+              stagger: 0.06,
+              delay: Math.max(0, 0.9 - heroTl.time()),
+              onComplete: () => subSplit.revert(),
+            }
+          );
+        }
+
+        // Scroll-triggered masked text reveals matching eladiodieste.com
+        document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+          const mode = el.dataset.split === 'chars' && isDesktop ? 'chars' : 'lines';
+          const split = SplitText.create(el, {
+            type: mode === 'chars' ? 'lines,chars' : 'lines',
+            mask: mode,
+            tag: 'span',
+          });
+          splits.push(split);
+
+          gsap.fromTo(
+            mode === 'chars' ? split.chars : split.lines,
+            { yPercent: 115, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: mode === 'chars' ? 1.05 : 0.95,
+              stagger: mode === 'chars' ? 0.035 : 0.06,
+              ease: 'power4.out',
               immediateRender: false,
               scrollTrigger: {
-                trigger: header,
+                trigger: el,
                 start: 'top 92%',
                 toggleActions: 'play none none none',
                 once: true,
               },
-              clearProps: 'opacity,transform',
+              onComplete: () => split.revert(),
             }
           );
         });
 
-        // 3. Services Section Rows Reveal
-        const serviceRows = document.querySelectorAll<HTMLElement>('[data-animate="service-row"]');
-        serviceRows.forEach((row, i) => {
-          gsap.fromTo(
-            row,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.65,
-              delay: i * 0.08,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
+        ScrollTrigger.refresh();
+      });
 
-        // 5. Plans Section Cards Reveal
-        const planCards = document.querySelectorAll<HTMLElement>('[data-animate="plan-card"]');
-        planCards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { opacity: 0, y: 32 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.75,
-              delay: i * 0.1,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
+      const fontRace = Promise.race([
+        document.fonts.ready,
+        new Promise<void>((resolve) => setTimeout(resolve, 250)),
+      ]);
+      void fontRace.then(() => initTextReveals?.());
 
-        // 6. Testimonials Section Reveal
-        const testimonialFeatured = document.querySelector<HTMLElement>('[data-animate="testimonial-featured"]');
-        if (testimonialFeatured) {
-          gsap.fromTo(
-            testimonialFeatured,
-            { opacity: 0, y: 28 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.75,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: testimonialFeatured,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        }
+      // 2. Non-text section/card scroll reveals
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 768px)', () => {
+        document
+          .querySelectorAll('[data-animate="section-header"]:not([data-split])')
+          .forEach((el) => revealBlockOnScroll(el, 28, 0.7));
 
-        const testimonialCards = document.querySelectorAll<HTMLElement>('[data-animate="testimonial-card"]');
-        testimonialCards.forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { opacity: 0, y: 25 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.65,
-              delay: (i % 3) * 0.08,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
+        document
+          .querySelectorAll('[data-animate="service-row"]')
+          .forEach((el, i) => revealBlockOnScroll(el, 24, 0.65, i * 0.08));
 
-        const testimonialFooter = document.querySelector<HTMLElement>('[data-animate="testimonial-footer"]');
-        if (testimonialFooter) {
-          gsap.fromTo(
-            testimonialFooter,
-            { opacity: 0, y: 20 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: testimonialFooter,
-                start: 'top 95%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        }
+        document
+          .querySelectorAll('[data-animate="plan-card"]')
+          .forEach((el, i) => revealBlockOnScroll(el, 32, 0.75, i * 0.1));
 
-        // 7. FAQ Accordion Reveal
-        const faqContainer = document.querySelector<HTMLElement>('[data-animate="faq-accordion"]');
-        if (faqContainer) {
-          gsap.fromTo(
-            faqContainer,
-            { opacity: 0, y: 25 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.7,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: faqContainer,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        }
+        const testimonialFeatured = document.querySelector('[data-animate="testimonial-featured"]');
+        if (testimonialFeatured) revealBlockOnScroll(testimonialFeatured, 28, 0.75);
 
-        // 8. Final CTA Box and Ambient Glow Movement
-        const ctaBox = document.querySelector<HTMLElement>('[data-animate="cta-box"]');
-        const ctaGlow = document.querySelector<HTMLElement>('[data-animate="cta-glow"]');
+        document
+          .querySelectorAll('[data-animate="testimonial-card"]')
+          .forEach((el, i) => revealBlockOnScroll(el, 25, 0.65, (i % 3) * 0.08));
 
-        if (ctaBox) {
-          gsap.fromTo(
-            ctaBox,
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.75,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: ctaBox,
-                start: 'top 90%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        }
+        const testimonialFooter = document.querySelector('[data-animate="testimonial-footer"]');
+        if (testimonialFooter) revealBlockOnScroll(testimonialFooter, 20, 0.6, 0, 'top 95%');
 
+        const faqContainer = document.querySelector('[data-animate="faq-accordion"]');
+        if (faqContainer) revealBlockOnScroll(faqContainer, 25, 0.7);
+
+        const ctaBox = document.querySelector('[data-animate="cta-box"]');
+        if (ctaBox) revealBlockOnScroll(ctaBox, 30, 0.75, 0, 'top 90%');
+
+        const ctaGlow = document.querySelector('[data-animate="cta-glow"]');
         if (ctaGlow) {
           gsap.to(ctaGlow, {
             scale: 1.25,
@@ -268,97 +246,24 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
             ease: 'sine.inOut',
           });
         }
-
-        // Layout settlement refreshes
-        const refreshTriggers = () => {
-          ScrollTrigger.refresh();
-        };
-
-        window.addEventListener('load', refreshTriggers);
-        window.addEventListener('resize', refreshTriggers);
-
-        const imgElements = document.querySelectorAll('img');
-        imgElements.forEach((img) => {
-          if (!img.complete) {
-            img.addEventListener('load', refreshTriggers, { once: true });
-            img.addEventListener('error', refreshTriggers, { once: true });
-          }
-        });
-
-        const t1 = setTimeout(refreshTriggers, 150);
-        const t2 = setTimeout(refreshTriggers, 500);
-        const t3 = setTimeout(refreshTriggers, 1200);
-
-        return () => {
-          window.removeEventListener('load', refreshTriggers);
-          window.removeEventListener('resize', refreshTriggers);
-          clearTimeout(t1);
-          clearTimeout(t2);
-          clearTimeout(t3);
-        };
       });
 
-      // ==========================================
-      // MOBILE SUBTLE ANIMATIONS (< 768px)
-      // ==========================================
-      mm.add('(max-width: 767px)', () => {
-        const heroElements = document.querySelectorAll<HTMLElement>(
-          '[data-animate="hero-badge"], [data-animate="hero-title"], [data-animate="hero-subtext"], [data-animate="hero-buttons"]'
-        );
-
-        heroElements.forEach((el, i) => {
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: 15 },
-            {
-              opacity: 1,
-              y: 0,
-              delay: i * 0.08,
-              duration: 0.6,
-              ease: 'power3.out',
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
-
-        const mobileHeaders = document.querySelectorAll<HTMLElement>('[data-animate="section-header"]');
-        mobileHeaders.forEach((header) => {
-          gsap.fromTo(
-            header,
-            { opacity: 0, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: header,
-                start: 'top 94%',
-                toggleActions: 'play none none none',
-                once: true,
-              },
-              clearProps: 'opacity,transform',
-            }
-          );
-        });
-
-        const refreshTriggersMobile = () => {
-          ScrollTrigger.refresh();
-        };
-        window.addEventListener('load', refreshTriggersMobile, { once: true });
-        const tm = setTimeout(refreshTriggersMobile, 300);
-
-        return () => {
-          window.removeEventListener('load', refreshTriggersMobile);
-          clearTimeout(tm);
-        };
-      });
+      const refreshTriggers = () => ScrollTrigger.refresh();
+      window.addEventListener('load', refreshTriggers);
+      window.addEventListener('resize', refreshTriggers);
+      const t1 = setTimeout(refreshTriggers, 150);
+      const t2 = setTimeout(refreshTriggers, 600);
 
       ScrollTrigger.refresh();
 
       return () => {
+        cancelled = true;
+        splits.forEach((s) => s.revert());
         mm.revert();
+        window.removeEventListener('load', refreshTriggers);
+        window.removeEventListener('resize', refreshTriggers);
+        clearTimeout(t1);
+        clearTimeout(t2);
       };
     },
     { scope: containerRef, dependencies: [] }
