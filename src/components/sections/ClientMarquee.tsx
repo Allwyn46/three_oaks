@@ -5,7 +5,10 @@ export const ClientMarquee: React.FC = () => {
   return (
     <section className="w-full bg-black py-8 relative overflow-hidden">
       <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin mb-6 text-center">
-        <span className="font-label-sm text-label-sm uppercase tracking-widest text-text-muted/80 font-semibold">
+        <span
+          data-split="lines"
+          className="inline-block font-label-sm text-label-sm uppercase tracking-widest text-text-muted/80 font-semibold"
+        >
           {PARTNERS_LABEL}
         </span>
       </div>

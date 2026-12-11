@@ -1,28 +1,15 @@
 import React from "react";
-import { Camera, PlaySquare, Globe, Video } from "lucide-react";
-import { SOCIAL_LINKS } from "../../data/navigation";
 
 export const Footer: React.FC = () => {
-  const getSocialIcon = (iconName: string) => {
-    switch (iconName) {
-      case "instagram":
-        return <Camera className="w-4 h-4" />;
-      case "youtube":
-        return <PlaySquare className="w-4 h-4" />;
-      case "linkedin":
-        return <Globe className="w-4 h-4" />;
-      case "tiktok":
-        return <Video className="w-4 h-4" />;
-      default:
-        return <Globe className="w-4 h-4" />;
-    }
-  };
 
   return (
     <footer className="w-full bg-black border-t border-border-subtle/60 overflow-hidden relative">
       {/* Giant Edge-to-Edge Wordmark Section */}
       <div className="w-full overflow-hidden select-none pointer-events-none pt-12 pb-4 text-center">
-        <span className="text-white font-extrabold text-[20vw] leading-[0.82] tracking-tighter lowercase inline-block whitespace-nowrap opacity-95">
+        <span
+          data-split="chars"
+          className="text-white font-extrabold text-[20vw] leading-[0.95] tracking-tighter lowercase inline-block whitespace-nowrap opacity-95 pb-[0.06em]"
+        >
           synaapse
         </span>
       </div>

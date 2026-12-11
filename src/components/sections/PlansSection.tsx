@@ -30,10 +30,16 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
               className="flex flex-col justify-between rounded-2xl p-8 sm:p-9 bg-black border border-white/20 hover:border-white/40 transition-all duration-300"
             >
               <div>
-                <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">
+                <h3
+                  data-split="lines"
+                  className="text-2xl font-bold text-white mb-4 tracking-tight"
+                >
                   {plan.name}
                 </h3>
-                <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-8 min-h-[72px]">
+                <p
+                  data-split="lines"
+                  className="text-white/75 text-sm sm:text-base leading-relaxed mb-8 min-h-[72px]"
+                >
                   {plan.description}
                 </p>
                 <div className="w-full h-px bg-white/10 mb-8" />
@@ -43,7 +49,10 @@ export const PlansSection: React.FC<PlansSectionProps> = ({ onSelectPlan }) => {
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3.5">
                       <Check className="w-4 h-4 text-white font-bold shrink-0 mt-1" />
-                      <span className="text-white/90 text-sm sm:text-base font-normal">
+                      <span
+                        data-split="lines"
+                        className="text-white/90 text-sm sm:text-base font-normal"
+                      >
                         {feature}
                       </span>
                     </li>

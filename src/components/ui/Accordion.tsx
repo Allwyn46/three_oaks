@@ -54,7 +54,7 @@ export const Accordion: React.FC<AccordionProps> = ({
               onClick={() => toggleItem(item.id)}
               className="w-full p-6 text-left flex items-center justify-between gap-4 font-headline-sm text-headline-sm text-text-primary font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span>{item.question}</span>
+              <span data-split="lines">{item.question}</span>
               <span
                 className={`text-text-muted transition-transform duration-300 shrink-0 ${
                   isOpen ? 'rotate-180 text-primary' : 'rotate-0'

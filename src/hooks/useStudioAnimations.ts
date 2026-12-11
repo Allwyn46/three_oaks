@@ -176,13 +176,13 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
 
           gsap.fromTo(
             mode === 'chars' ? split.chars : split.lines,
-            { yPercent: 115, opacity: 0 },
+            { yPercent: mode === 'chars' ? 120 : 110, opacity: 0 },
             {
               yPercent: 0,
               opacity: 1,
-              duration: mode === 'chars' ? 1.05 : 0.95,
-              stagger: mode === 'chars' ? 0.035 : 0.06,
-              ease: 'power4.out',
+              duration: mode === 'chars' ? 1.3 : 1.15,
+              stagger: mode === 'chars' ? 0.045 : 0.05,
+              ease: mode === 'chars' ? 'expo.out' : 'power4.out',
               immediateRender: false,
               scrollTrigger: {
                 trigger: el,
@@ -212,15 +212,8 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
           .forEach((el) => revealBlockOnScroll(el, 28, 0.7));
 
         document
-          .querySelectorAll('[data-animate="service-row"]')
-          .forEach((el, i) => revealBlockOnScroll(el, 24, 0.65, i * 0.08));
-
-        document
           .querySelectorAll('[data-animate="plan-card"]')
           .forEach((el, i) => revealBlockOnScroll(el, 32, 0.75, i * 0.1));
-
-        const faqContainer = document.querySelector('[data-animate="faq-accordion"]');
-        if (faqContainer) revealBlockOnScroll(faqContainer, 25, 0.7);
 
         const ctaBox = document.querySelector('[data-animate="cta-box"]');
         if (ctaBox) revealBlockOnScroll(ctaBox, 30, 0.75, 0, 'top 90%');

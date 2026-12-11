@@ -131,11 +131,17 @@ export const CtaSection: React.FC<CtaSectionProps> = () => {
                   <span>{CTA_DATA.sessionEyebrow}</span>
                 </div>
 
-                <h3 className="text-3xl font-bold tracking-tight text-black mb-2">
+                <h3
+                  data-split="lines"
+                  className="text-3xl font-bold tracking-tight text-black mb-2"
+                >
                   {CTA_DATA.formTitle}
                 </h3>
 
-                <p className="text-sm text-black/65 leading-relaxed mb-7">
+                <p
+                  data-split="lines"
+                  className="text-sm text-black/65 leading-relaxed mb-7"
+                >
                   {CTA_DATA.formSubtext}
                 </p>
 

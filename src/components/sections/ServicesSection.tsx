@@ -70,6 +70,7 @@ export const ServicesSection: React.FC = () => {
               <div className="relative z-10 md:col-span-5">
                 <h3
                   data-service-title
+                  data-split="lines"
                   className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
                 >
                   {service.title}
@@ -78,6 +79,7 @@ export const ServicesSection: React.FC = () => {
               <div className="relative z-10 md:col-span-7">
                 <p
                   data-service-desc
+                  data-split="lines"
                   className="text-white/85 text-base sm:text-lg leading-relaxed font-normal max-w-xl"
                 >
                   {service.description}
