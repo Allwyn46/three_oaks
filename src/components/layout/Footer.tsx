@@ -29,19 +29,19 @@ export const Footer: React.FC = () => {
 
       <div className="w-full px-margin-mobile md:px-margin-tablet lg:px-margin py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pb-10 border-b border-white/10">
-          <div className="space-y-space-xs">
+          {/* <div className="space-y-space-xs">
             <div className="flex items-center gap-space-xs">
               <span className="font-headline-sm text-headline-sm text-text-primary font-bold tracking-tight lowercase">
                 synaapse
               </span>
-              {/* <span className="w-1.5 h-1.5 rounded-full bg-secondary-container shadow-[0_0_8px_rgba(0,238,252,0.8)]" /> */}
+              
             </div>
             <p className="font-body-sm text-body-sm text-text-muted">
               Engineering high-conviction digital products &amp; venture brands.
             </p>
-          </div>
+          </div> */}
 
-          <div className="flex items-center gap-space-md sm:gap-space-lg">
+          {/* <div className="flex items-center gap-space-md sm:gap-space-lg">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.name}
@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
                 {getSocialIcon(social.iconName)}
               </a>
             ))}
-          </div>
+          </div> */}
         </div>
 
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-space-md">
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
           </div>
           <div className="font-body-sm text-body-sm text-text-muted">
             <span>Engineered by </span>
-            <span className="text-white font-medium">Synaapse Digital</span>
+            <span className="text-white font-medium">Synaapse</span>
           </div>
         </div>
       </div>

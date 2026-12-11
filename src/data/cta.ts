@@ -1,27 +1,38 @@
-export interface TrustMetric {
+export interface ServiceOption {
   readonly value: string;
   readonly label: string;
-  readonly isHighlight?: boolean;
 }
 
 export interface CtaSectionData {
-  readonly urgencyBanner: string;
+  readonly eyebrowCompany: string;
+  readonly eyebrowTag: string;
   readonly headline: string;
   readonly subtext: string;
-  readonly primaryCta: string;
-  readonly metrics: readonly TrustMetric[];
+  readonly sessionEyebrow: string;
+  readonly formTitle: string;
+  readonly formSubtext: string;
+  readonly submitLabel: string;
+  readonly footerNote: string;
+  readonly serviceOptions: readonly ServiceOption[];
 }
 
 export const CTA_DATA: CtaSectionData = {
-  urgencyBanner: 'Be quick! The spots are almost gone',
-  headline: 'Let’s Meet!',
+  eyebrowCompany: 'SYNAAPSE BUILDERS',
+  eyebrowTag: 'DISCOVERY CALL',
+  headline: 'Let’s Meet',
   subtext:
-    'Ready to build an unfair visual and technical advantage? Book an exploratory 30-minute discovery call directly with Synaapse partners.',
-  primaryCta: 'Book A Call',
-  metrics: [
-    { value: '48h', label: 'Turnaround Comms' },
-    { value: '100%', label: 'Code & File Ownership' },
-    { value: '15+', label: 'Venture Brands Built' },
-    { value: '5.0 ★', label: 'Client Rating', isHighlight: true },
+    'Ready to replace messy spreadsheets and launch faster? Book an exploratory 30-minute discovery call directly with Synaapse builders.',
+  sessionEyebrow: '30-MINUTE DISCOVERY SESSION',
+  formTitle: 'Book A Call',
+  formSubtext:
+    'Partner directly with Synaapse engineers and builders. Plain English, transparent pricing, and zero sales pressure.',
+  submitLabel: 'Schedule Discovery Call',
+  footerNote: '48h turnaround comms · 100% intellectual property ownership',
+  serviceOptions: [
+    { value: 'website-development', label: 'Website Development' },
+    { value: 'crm-development', label: 'CRM Development' },
+    { value: 'erp-development', label: 'ERP Development' },
+    { value: 'ecommerce', label: 'E-Commerce' },
+    { value: 'custom', label: 'Custom Full-Stack Build' },
   ],
 } as const;

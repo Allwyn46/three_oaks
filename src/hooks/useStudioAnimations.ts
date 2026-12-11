@@ -219,34 +219,11 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
           .querySelectorAll('[data-animate="plan-card"]')
           .forEach((el, i) => revealBlockOnScroll(el, 32, 0.75, i * 0.1));
 
-        const testimonialFeatured = document.querySelector('[data-animate="testimonial-featured"]');
-        if (testimonialFeatured) revealBlockOnScroll(testimonialFeatured, 28, 0.75);
-
-        document
-          .querySelectorAll('[data-animate="testimonial-card"]')
-          .forEach((el, i) => revealBlockOnScroll(el, 25, 0.65, (i % 3) * 0.08));
-
-        const testimonialFooter = document.querySelector('[data-animate="testimonial-footer"]');
-        if (testimonialFooter) revealBlockOnScroll(testimonialFooter, 20, 0.6, 0, 'top 95%');
-
         const faqContainer = document.querySelector('[data-animate="faq-accordion"]');
         if (faqContainer) revealBlockOnScroll(faqContainer, 25, 0.7);
 
         const ctaBox = document.querySelector('[data-animate="cta-box"]');
         if (ctaBox) revealBlockOnScroll(ctaBox, 30, 0.75, 0, 'top 90%');
-
-        const ctaGlow = document.querySelector('[data-animate="cta-glow"]');
-        if (ctaGlow) {
-          gsap.to(ctaGlow, {
-            scale: 1.25,
-            x: 20,
-            y: 15,
-            duration: 6,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          });
-        }
       });
 
       const refreshTriggers = () => ScrollTrigger.refresh();

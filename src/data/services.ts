@@ -13,28 +13,28 @@ export const SERVICES_DATA: ServicesSectionData = {
   title: 'Services',
   services: [
     {
-      id: 'website-design',
-      title: 'Website Design',
+      id: 'website-development',
+      title: 'Website Development',
       description:
-        'We craft sleek, conversion-driven websites that balance beauty with usability, leaving visitors engaged and ready to act.',
+        'We build fast, responsive, high-performing websites engineered for clean code, reliability, and business growth.',
     },
     {
-      id: 'web-app-dev',
-      title: 'Web App Development',
+      id: 'crm-development',
+      title: 'CRM Development',
       description:
-        'We build scalable, high-performance web apps tailored to your needs, blending seamless functionality with intuitive design.',
+        'We engineer custom CRM platforms that organize customer pipelines, automate follow-ups, and replace messy spreadsheets.',
     },
     {
-      id: 'branding',
-      title: 'Branding',
+      id: 'erp-development',
+      title: 'ERP Development',
       description:
-        'We shape distinct brand identities that spark recognition, loyalty, and trust across every customer interaction.',
+        'We build tailored ERP systems that unify inventory, billing, team operations, and reporting in one central workflow.',
     },
     {
-      id: 'marketing',
-      title: 'Marketing',
+      id: 'ecommerce',
+      title: 'E-Commerce',
       description:
-        'We design data-driven campaigns that amplify your reach, connect with audiences, and convert attention into results.',
+        'We develop scalable e-commerce storefronts and backends with smooth checkout flows, inventory sync, and secure payments.',
     },
   ],
 } as const;

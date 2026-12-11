@@ -22,33 +22,33 @@ export const FAQS_DATA: FaqSectionData = {
     {
       id: 'full-spectrum',
       question:
-        'Do you handle everything from branding to website and e-commerce development?',
+        'Do you handle website, e-commerce, CRM, and ERP development together?',
       answer:
-        'Yes, Synaapse is a full-spectrum digital studio. We manage brand identity creation, UX architecture, UI design, front-end development, CMS integration, and scalable full-stack e-commerce deployment.',
+        'Yes. Synaapse builds custom websites, scalable e-commerce storefronts, tailored CRM pipelines, and internal ERP systems end-to-end—including CMS setup, API integrations, and deployment.',
     },
     {
       id: 'delivery-process',
       question: 'What’s your process for delivering a project?',
       answer:
-        'We operate in transparent 2-week sprints: Discovery & Strategy → Wireframes & Copy → High-Fidelity UI Design → Full-Stack Development → QA & Launch. You receive continuous Loom updates and 48-hour turnarounds.',
+        'We operate in transparent 2-week sprints: Discovery & Architecture → Core Build → Integrations & Testing → QA & Launch. You receive continuous progress updates and 48-hour turnarounds.',
     },
     {
       id: 'project-timeline',
       question: 'How long does a typical project take?',
       answer:
-        'Standard websites and brand identities ship within 2 to 4 weeks. Full custom e-commerce or complex web application builds typically take 4 to 8 weeks depending on scope complexity.',
+        'Standard websites ship within 2 to 4 weeks. Custom e-commerce stores, CRM platforms, and ERP builds typically take 4 to 8 weeks depending on scope complexity.',
     },
     {
-      id: 'marketing-services',
-      question: 'Do you provide marketing services as well?',
+      id: 'crm-erp-spreadsheets',
+      question: 'Can you replace our existing spreadsheets with a custom CRM or ERP?',
       answer:
-        'Yes, we run performance marketing, founder personal branding, SEO optimization, and social content strategies tailored to drive measurable pipeline conversion.',
+        'Yes. We migrate your existing spreadsheet workflows into structured CRM pipelines, inventory/billing modules, and role-based dashboards tailored to how your team operates.',
     },
     {
       id: 'deliverables-ip',
       question: 'What do I get when the project is finished?',
       answer:
-        'You receive 100% intellectual property ownership: organized Figma master files, production code repository or live site ownership, asset libraries, design system guidelines, and training walkthroughs.',
+        'You receive 100% intellectual property ownership: the full production codebase, database schemas, deployment access, documentation, and team walkthroughs.',
     },
     {
       id: 'mvp-vs-scale',
@@ -78,7 +78,7 @@ export const FAQS_DATA: FaqSectionData = {
       id: 'web-apps-scope',
       question: 'Do you only work with websites, or do you build web apps too?',
       answer:
-        'We build complex interactive web apps, customer portals, dashboards, SaaS platforms, and API-driven digital products alongside high-converting marketing sites.',
+        'We build complex interactive web apps, customer portals, dashboards, custom CRM/ERP platforms, and API-driven digital products alongside high-performing company websites.',
     },
   ],
 } as const;

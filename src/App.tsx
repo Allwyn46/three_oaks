@@ -7,7 +7,6 @@ import { HeroSection } from "./components/sections/HeroSection";
 import { ClientMarquee } from "./components/sections/ClientMarquee";
 import { ServicesSection } from "./components/sections/ServicesSection";
 import { PlansSection } from "./components/sections/PlansSection";
-import { TestimonialsSection } from "./components/sections/TestimonialsSection";
 import { FaqSection } from "./components/sections/FaqSection";
 import { CtaSection } from "./components/sections/CtaSection";
 import { BookCallModal } from "./components/ui/BookCallModal";
@@ -42,10 +41,7 @@ const StudioAppContent: React.FC = () => {
           {/* 5. Plans Section */}
           <PlansSection onSelectPlan={() => setIsBookCallOpen(true)} />
 
-          {/* 6. Testimonials Section */}
-          <TestimonialsSection />
-
-          {/* 7. FAQs Section */}
+          {/* 6. FAQs Section */}
           <FaqSection onBookCallClick={() => setIsBookCallOpen(true)} />
 
           {/* 8. Final CTA: Let's Meet! */}

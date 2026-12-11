@@ -23,7 +23,7 @@ export const BookCallModal: React.FC<BookCallModalProps> = ({ isOpen, onClose })
   const [formData, setFormData] = useState<FormState>({
     name: '',
     email: '',
-    serviceType: 'website-design',
+    serviceType: 'website-development',
     message: '',
   });
 
@@ -186,11 +186,11 @@ export const BookCallModal: React.FC<BookCallModalProps> = ({ isOpen, onClose })
                   onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
                   className="w-full px-space-md py-2.5 rounded-lg bg-black border border-border-subtle text-text-primary focus:border-primary-container focus:ring-2 focus:ring-primary-container/25 focus:outline-none transition-all"
                 >
-                  <option value="website-design">Website Design &amp; Conversion</option>
-                  <option value="webapp-development">Web App Development &amp; MVP</option>
-                  <option value="branding">Brand Identity &amp; System</option>
-                  <option value="marketing">Marketing &amp; Growth Execution</option>
-                  <option value="custom">Full-Spectrum Partnership</option>
+                  <option value="website-development">Website Development</option>
+                  <option value="crm-development">CRM Development</option>
+                  <option value="erp-development">ERP Development</option>
+                  <option value="ecommerce">E-Commerce</option>
+                  <option value="custom">Custom Full-Stack Build</option>
                 </select>
               </div>
 
