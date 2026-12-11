@@ -93,7 +93,7 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
             ease: 'power3.out',
             clearProps: 'opacity,visibility,transform',
           },
-          1.15
+          2.15
         );
       }
 
@@ -108,13 +108,14 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
             ease: 'power3.out',
             clearProps: 'opacity,visibility,transform',
           },
-          0.95
+          1.75
         );
       }
 
       // SplitText reveals run once fonts settle (with fast cap so offline/slow fonts never stall hero)
       const initTextReveals = contextSafe?.(() => {
         if (cancelled) return;
+        const openEnd = 1.75; // Starts only after heroScene slit -> full-bleed open completes
 
         if (heroTitle) {
           const titleSplit = SplitText.create(heroTitle, {
@@ -123,7 +124,6 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
             tag: 'span',
           });
           splits.push(titleSplit);
-          gsap.set(heroTitle, { autoAlpha: 1 });
           gsap.fromTo(
             isDesktop ? titleSplit.chars : titleSplit.lines,
             isDesktop ? { x: '0.8em', opacity: 0 } : { yPercent: 110, opacity: 0 },
@@ -131,10 +131,11 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
               x: 0,
               yPercent: 0,
               opacity: 1,
-              duration: 1.1,
+              duration: 1.0,
               ease: 'power4.inOut',
               stagger: { each: isDesktop ? 0.012 : 0.08, from: 'start' },
-              delay: Math.max(0, 0.6 - heroTl.time()),
+              delay: Math.max(0, openEnd - heroTl.time()),
+              onStart: () => { gsap.set(heroTitle, { autoAlpha: 1 }); },
               onComplete: () => titleSplit.revert(),
             }
           );
@@ -147,17 +148,17 @@ export const useStudioAnimations = (containerRef: RefObject<HTMLElement | null>)
             tag: 'span',
           });
           splits.push(subSplit);
-          gsap.set(heroSubtext, { autoAlpha: 1 });
           gsap.fromTo(
             subSplit.lines,
             { yPercent: 110, opacity: 0 },
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.9,
+              duration: 0.85,
               ease: 'power4.out',
               stagger: 0.06,
-              delay: Math.max(0, 0.9 - heroTl.time()),
+              delay: Math.max(0, openEnd + 0.2 - heroTl.time()),
+              onStart: () => { gsap.set(heroSubtext, { autoAlpha: 1 }); },
               onComplete: () => subSplit.revert(),
             }
           );

@@ -1,16 +1,16 @@
-import React, { useState, useRef } from 'react';
-import { LenisProvider } from './hooks/useLenis';
-import { useStudioAnimations } from './hooks/useStudioAnimations';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { HeroSection } from './components/sections/HeroSection';
-import { ClientMarquee } from './components/sections/ClientMarquee';
-import { ServicesSection } from './components/sections/ServicesSection';
-import { PlansSection } from './components/sections/PlansSection';
-import { TestimonialsSection } from './components/sections/TestimonialsSection';
-import { FaqSection } from './components/sections/FaqSection';
-import { CtaSection } from './components/sections/CtaSection';
-import { BookCallModal } from './components/ui/BookCallModal';
+import React, { useState, useRef } from "react";
+import { LenisProvider } from "./hooks/useLenis";
+import { useStudioAnimations } from "./hooks/useStudioAnimations";
+import { Navbar } from "./components/layout/Navbar";
+import { Footer } from "./components/layout/Footer";
+import { HeroSection } from "./components/sections/HeroSection";
+import { ClientMarquee } from "./components/sections/ClientMarquee";
+import { ServicesSection } from "./components/sections/ServicesSection";
+import { PlansSection } from "./components/sections/PlansSection";
+import { TestimonialsSection } from "./components/sections/TestimonialsSection";
+import { FaqSection } from "./components/sections/FaqSection";
+import { CtaSection } from "./components/sections/CtaSection";
+import { BookCallModal } from "./components/ui/BookCallModal";
 
 const StudioAppContent: React.FC = () => {
   const [isBookCallOpen, setIsBookCallOpen] = useState(false);
@@ -57,7 +57,10 @@ const StudioAppContent: React.FC = () => {
       <Footer />
 
       {/* Interactive Front-end Book a Call Modal */}
-      <BookCallModal isOpen={isBookCallOpen} onClose={() => setIsBookCallOpen(false)} />
+      <BookCallModal
+        isOpen={isBookCallOpen}
+        onClose={() => setIsBookCallOpen(false)}
+      />
     </div>
   );
 };
