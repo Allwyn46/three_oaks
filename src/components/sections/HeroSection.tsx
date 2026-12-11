@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Main Headline */}
           <h1
             data-animate="hero-title"
-            className="font-display-hero text-display-hero md:text-[88px] md:leading-[1.12] text-text-primary tracking-tight font-medium max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
+            className="font-display-hero text-display-hero lg:text-[88px] md:text-[68px] md:leading-[1.12] text-text-primary tracking-tight font-medium max-w-[900px] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
           >
             {HERO_DATA.headline}
           </h1>
